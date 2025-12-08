@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const connectDB = require('./config/database');
+const connectDB = require('./src/config/database');
 const errorHandler = require('./middlewares/errorHandler');
 
 const app = express();
@@ -12,15 +12,15 @@ connectDB();
 
 // Middlewares
 app.use(cors({
-  origin: process.env.FRONTEND_URL,
-  credentials: true
+    origin: process.env.FRONTEND_URL,
+    credentials: true
 }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Rutas
 app.get('/api', (req, res) => {
-  res.json({ message: 'BookStore API funcionando' });
+    res.json({ message: 'BookStore API funcionando' });
 });
 
 app.use('/api/auth', require('./routes/authRoutes'));
@@ -32,5 +32,5 @@ app.use('/api/orders', require('./routes/orderRoutes'));
 app.use(errorHandler);
 
 app.listen(PORT, () => {
-  console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
+    console.log(`🚀 Servidor corriendo en http://localhost:${PORT}`);
 });
